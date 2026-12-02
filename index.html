@@ -425,6 +425,8 @@ transform: perspective(380px) rotateX(62deg); opacity: .35; animation: gridmove 
 <div id="net-count"></div>
 <div id="net-lobby" style="display:none"><div id="net-bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="rays"></div><div class="stars" style="box-shadow:79vw 32vh #fff,94vw 45vh #fff,88vw 94vh #fff,83vw 67vh #fff,3vw 59vh #fff,99vw 31vh #fff,83vw 6vh #fff,20vw 14vh #fff,47vw 60vh #fff,31vw 48vh #fff,69vw 13vh #fff,73vw 31vh #fff,1vw 93vh #fff,27vw 52vh #fff,35vw 23vh #fff,98vw 49vh #fff,20vw 97vh #fff,9vw 17vh #fff,79vw 79vh #fff,56vw 16vh #fff,16vw 0vh #fff,0vw 26vh #fff,99vw 27vh #fff,21vw 21vh #fff,37vw 40vh #fff,25vw 69vh #fff,86vw 80vh #fff,26vw 23vh #fff,88vw 25vh #fff,49vw 38vh #fff,2vw 46vh #fff,53vw 21vh #fff,18vw 33vh #fff,8vw 42vh #fff,38vw 77vh #fff,75vw 0vh #fff,76vw 86vh #fff,90vw 43vh #fff,8vw 39vh #fff,45vw 39vh #fff,61vw 89vh #fff,40vw 23vh #fff,61vw 60vh #fff,90vw 22vh #fff,7vw 32vh #fff,2vw 95vh #fff,45vw 51vh #fff,2vw 70vh #fff,100vw 53vh #fff,46vw 48vh #fff,74vw 1vh #fff,57vw 5vh #fff,90vw 23vh #fff,79vw 25vh #fff,15vw 96vh #fff,31vw 59vh #fff,44vw 65vh #fff,45vw 67vh #fff,32vw 99vh #fff,59vw 13vh #fff,75vw 95vh #fff,99vw 47vh #fff,37vw 4vh #fff,55vw 11vh #fff,26vw 43vh #fff,65vw 78vh #fff,46vw 18vh #fff,43vw 35vh #fff,89vw 69vh #fff,11vw 39vh #fff"></div><i class="shoot" style="--t:10%;--d:0s"></i><i class="shoot" style="--t:28%;--d:2.2s"></i><i class="shoot" style="--t:5%;--d:4s"></i><div class="bball"><i>🎾</i></div><i class="fl" style="--x:6%;--d:0.0s;--s:34px">🎾</i><i class="fl" style="--x:20%;--d:2.5s;--s:28px">🏐</i><i class="fl" style="--x:34%;--d:5.0s;--s:38px">⚾</i><i class="fl" style="--x:48%;--d:1.0s;--s:30px">🏀</i><i class="fl" style="--x:62%;--d:3.5s;--s:36px">⚽</i><i class="fl" style="--x:76%;--d:6.0s;--s:30px">🎾</i><i class="fl" style="--x:88%;--d:1.8s;--s:34px">🏐</i><i class="fl" style="--x:14%;--d:7.0s;--s:26px">⚾</i></div><div id="net-ui"></div><div id="net-chat"><div class="nc-h"><span id="nc-on">● 1 ONLINE</span><button class="nc-tab on" data-c="L">LOBBY</button><button class="nc-tab" data-c="R">ROOM</button></div><div id="nc-log"></div><div class="nc-f"><input id="nc-in" maxlength="80" placeholder="SAY SOMETHING..." autocomplete="off" spellcheck="false"><button id="nc-send">SEND</button></div></div></div>
 
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>const FIREBASE_URL = "https://retrosportsonline-default-rtdb.firebaseio.com";
 const TEAMS = [
 { name: "MICHIGAN", color: "#00274c", secondary: "#ffcb05" },
@@ -1245,33 +1247,36 @@ function netRejoin() { NET.joinVal = NET.code || NET.joinVal; NET.result = null;
    Each side listens to the other's node with a Firebase stream (EventSource), so data arrives the instant
    it is written instead of waiting for a poll. Both nodes are small, replaced whole, and tagged with the
    match id so leftovers from an earlier match are ignored. */
+const RTC = { db: null, tried: false };
+function netSdk() {
+  if (RTC.tried) return RTC.db; RTC.tried = true;
+  try { if (window.firebase && firebase.database && netFirebaseReady()) { if (!firebase.apps.length) firebase.initializeApp({ databaseURL: String(FIREBASE_URL).trim().replace(/\/+$/, '') }); RTC.db = firebase.database(); } } catch (e) { RTC.db = null; }
+  return RTC.db;
+}
 function netStopStreams() {
   const n = NET.match; if (n && n.es) { try { n.es.close(); } catch (e) {} n.es = null; }
 }
-function netOpenStream(sub, cb) {
-  if (typeof EventSource === 'undefined' || !NET.code) return null;
-  const st = { v: null };
-  try {
-    const es = new EventSource(fbUrl(fbRoomPath() + sub + '.json'));
-    const h = ev => {
-      try {
-        const msg = JSON.parse(ev.data); if (!msg) return; const p = String(msg.path || '/');
-        if (p === '/' || p === '') { if (ev.type === 'patch' && st.v && typeof st.v === 'object' && msg.data && typeof msg.data === 'object') Object.assign(st.v, msg.data); else st.v = msg.data; }
-        else { const k = p.replace(/^\//, ''); if (k.indexOf('/') >= 0 || !st.v || typeof st.v !== 'object') return; if (msg.data === null) delete st.v[k]; else st.v[k] = msg.data; }
-        if (st.v && typeof st.v === 'object') cb(st.v);
-      } catch (e) { /* ignore malformed stream events */ }
-    };
-    es.addEventListener('put', h); es.addEventListener('patch', h);
-    return es;
-  } catch (e) { return null; }
+/* listen to a room node. Every value is one JSON string that is replaced whole, so each update is complete. */
+function netOpenStream(sub, cb, quietMs) {
+  if (!NET.code) return null;
+  const db = netSdk(), code = NET.code, h = { closed: false, last: performance.now(), off: null, es: null, tm: null, getting: false };
+  h.close = () => { h.closed = true; try { h.off && h.off(); } catch (e) {} try { h.es && h.es.close(); } catch (e) {} if (h.tm) clearInterval(h.tm); };
+  const feed = v => { if (h.closed) return; h.last = performance.now(); if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { return; } } if (v && typeof v === 'object') cb(v); };
+  if (db) { const ref = db.ref('rooms/' + code + sub), fn = ref.on('value', sn => feed(sn.val())); h.off = () => ref.off('value', fn); return h; }
+  if (typeof EventSource !== 'undefined') {
+    try { h.es = new EventSource(fbUrl('/rooms/' + code + sub + '.json')); h.es.addEventListener('put', ev => { try { const msg = JSON.parse(ev.data); if (msg && (msg.path === '/' || msg.path === '')) feed(msg.data); } catch (e) {} }); } catch (e) { h.es = null; }
+  }
+  /* if the stream goes quiet, fetch the node directly so the match can never stall */
+  h.tm = setInterval(() => { if (h.closed || h.getting || performance.now() - h.last < (quietMs || 300)) return; h.getting = true; fbFetch('/rooms/' + code + sub + '.json').then(v => feed(v)).catch(() => {}).then(() => { h.getting = false; }); }, 100);
+  return h;
 }
-/* fire-and-forget write of a whole node; if too many writes are already in flight the caller's data is dropped
-   (the next snapshot / input carries newer state), so a slow network can never build up a growing delay */
+/* write a whole node; if too many writes are still waiting for the server the new one is dropped
+   (the next snapshot carries newer state), so a slow network can never build up a growing delay */
 function netPut(n, sub, obj, force) {
-  if (!NET.code || !netFirebaseReady() || (!force && n.busy >= 3)) return false;
-  n.busy++;
-  fetch(fbUrl(fbRoomPath() + sub + '.json'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj), cache: 'no-store' })
-    .catch(() => {}).then(() => { n.busy = Math.max(0, n.busy - 1); });
+  const db = netSdk(); if (!NET.code || !netFirebaseReady() || (!force && n.busy >= (db ? 6 : 3))) return false;
+  const str = JSON.stringify(obj), done = () => { n.busy = Math.max(0, n.busy - 1); }; n.busy++;
+  if (db) { try { db.ref('rooms/' + NET.code + sub).set(str).then(done, done); } catch (e) { done(); } }
+  else fetch(fbUrl(fbRoomPath() + sub + '.json'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(str), cache: 'no-store' }).catch(() => {}).then(done);
   return true;
 }
 function netHostInputEv(m, d) {
@@ -1366,7 +1371,7 @@ if (g === 'tennis') { gs.tnPlayers = 2; gs.tnTeam = 1; startTennisMatch(); } els
 const M = MM; M.net = m; M.split = false; M.exh = true; M.names = names; M.kt = [['#2563eb', '#fcd34d'], ['#dc2626', '#f8fafc']];
 M.P[0].n = names[0]; M.P[1].n = names[1]; M.P[0].src = M.P[1].src = null; M.P.forEach(p => { p.spd = p.sht = p.skill = 74; });
 if (g === 'tennis') { M.P[0].ctl = TCTL.cpu; M.P[1].ctl = NRCTL_T; M.P[0].human = M.P[1].human = true; } else { M.P[0].k = VKEYS.cpu; M.P[1].k = NRCTL_V; }
-if (m.guest) { M.me = M.P[1]; netPres({ rdy: id, i: 0 }); m.es = netOpenStream('/snap', d => netGuestStreamEv(m, d)); netSendIn(m, 0); } else m.es = netOpenStream('/inp', d => netHostInputEv(m, d)); netPill();
+if (m.guest) { M.me = M.P[1]; netPres({ rdy: id, i: 0 }); m.es = netOpenStream('/snap', d => netGuestStreamEv(m, d), 250); netSendIn(m, 0); } else m.es = netOpenStream('/inp', d => netHostInputEv(m, d), 600); netPill();
 }
 const netKeysOff = () => NBITS.forEach(b => { KEYS[nrk(b)] = false; });
 function netEndMatchLocal() {
@@ -1461,12 +1466,13 @@ const d = al < .5 ? a : b;
 mix(M, a.m, b.m); M.sc = d.sc; if (d.pt) M.pt = d.pt;
 b.P.forEach((p, i) => mix(M.P[i], a.P && a.P[i], p)); mix(M.b, a.b, b.b);
 if (M.tennis) { M.P[1].pred = d.pr ? { x: d.pr[0], y: d.pr[1] } : null; M.P[0].pred = null; M.trail.push([M.b.x, M.b.y, M.b.z]); if (M.trail.length > 8) M.trail.shift(); }
+if (T > buf[buf.length - 1].ts && !(M.fr > 0)) { const ex = Math.min(6, (T - buf[buf.length - 1].ts) / 16.67), B = M.b; if (typeof B.vx === 'number') B.x += B.vx * ex; if (typeof B.vy === 'number') B.y += B.vy * ex; if (typeof B.vz === 'number' && typeof B.z === 'number') B.z = Math.max(0, B.z + B.vz * ex); }
 M.pops = d.po || []; M.fx = d.fx || [];
 if (n.lastSnd === undefined) n.lastSnd = a.q; (a.sn || []).forEach(e => { if (e[0] > n.lastSnd) { e[1].forEach(t => _psOrig(t)); n.lastSnd = e[0]; } });
 /* own player: no waiting for the round trip */
 const me = M.P[1], hp = { x: me.x, y: me.y, z: me.z, vz: me.vz, jh: me.jh, spd: me.spd };
 if (!(M.fr > 0)) {
-const want = (D + (n.rtt || 80)) / 16.67; if (n.K < 0 || Math.abs(want - n.K) > 1.2) n.K = Math.max(0, Math.min(45, Math.round(want)));
+const want = (D + (n.rtt || 80)) / 16.67; if (n.K < 0 || Math.abs(want - n.K) > 1.2) n.K = Math.max(0, Math.min(30, Math.round(want)));
 const masks = n.K ? n.hist.slice(-n.K) : [];
 const t = M.tennis ? netReplayTennis(M, hp, masks) : netReplayVolley(M, hp, masks);
 if (n.dx === undefined || Math.abs(t.x - n.dx) > 60 || (M.tennis && Math.abs(t.y - n.dy) > 60)) { n.dx = t.x; n.dy = t.y; } else { n.dx += (t.x - n.dx) * .5; if (M.tennis) n.dy += (t.y - n.dy) * .5; }
@@ -1474,7 +1480,7 @@ me.x = n.dx; if (M.tennis) me.y = n.dy; else { me.z = t.z; me.vz = t.vz; }
 } else { n.dx = me.x; n.dy = me.y; }
 if (!(n.tick++ & 31)) netPill();
 }
-function netStepWrap(orig) { return function () { const M = MM, n = M && M.net; if (!n) return orig(); if (n.ended) return; if (n.guest) return netGuestStep(M); if (!netHostIn(M)) return; orig(); if (MM === M) netHostOut(M); }; }
+function netStepWrap(orig) { return function () { const M = MM, n = M && M.net; if (!n) return orig(); if (n.ended) return; if (n.guest) { try { return netGuestStep(M); } catch (e) { console.error(e); return; } } if (!netHostIn(M)) return; orig(); if (MM === M) netHostOut(M); }; }
 tennisMatchStep = netStepWrap(tennisMatchStep); volleyballMatchStep = netStepWrap(volleyballMatchStep);
 /* ---------- on-screen touch controls for iPad (multi-touch, slide between D-pad buttons) ---------- */
 const nkHeld = {};
@@ -1514,6 +1520,7 @@ L.addEventListener('pointermove', e => { L.style.setProperty('--px', (e.clientX 
 L.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.nl-btn'); if (!b) return; const r = b.getBoundingClientRect(), d = document.createElement('span'); d.className = 'rip'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; b.appendChild(d); setTimeout(() => d.remove(), 600); });
 })();
 ['keydown','keyup'].forEach(ev => document.getElementById('net-lobby').addEventListener(ev, e => e.stopPropagation()));
+netSdk();
 netOpen();
 </script>
 </body>

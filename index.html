@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Online multiplayer uses Firebase Realtime Database REST. Set FIREBASE_URL at the top of the script. -->
+<!-- Online multiplayer uses Firebase Realtime Database (REST writes + live streams). Set FIREBASE_URL at the top of the script. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -370,7 +370,7 @@ transform: perspective(380px) rotateX(62deg); opacity: .35; animation: gridmove 
 .nl-card::before{ z-index: -2; }
 .nl-card::after{ content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, #1e3a8a, #172554); }
 #net-lobby::after{ background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.07) 3px 4px); }
-#net-diag{ position: absolute; left: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); z-index: 6; font-size: 7px; color: #94a3b8; max-width: 70vw; }</style>
+</style>
 </head>
 <body>
 
@@ -423,7 +423,7 @@ transform: perspective(380px) rotateX(62deg); opacity: .35; animation: gridmove 
 <div id="net-wait"></div>
 <div id="net-touch"></div>
 <div id="net-count"></div>
-<div id="net-lobby" style="display:none"><div id="net-bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="rays"></div><div class="stars" style="box-shadow:79vw 32vh #fff,94vw 45vh #fff,88vw 94vh #fff,83vw 67vh #fff,3vw 59vh #fff,99vw 31vh #fff,83vw 6vh #fff,20vw 14vh #fff,47vw 60vh #fff,31vw 48vh #fff,69vw 13vh #fff,73vw 31vh #fff,1vw 93vh #fff,27vw 52vh #fff,35vw 23vh #fff,98vw 49vh #fff,20vw 97vh #fff,9vw 17vh #fff,79vw 79vh #fff,56vw 16vh #fff,16vw 0vh #fff,0vw 26vh #fff,99vw 27vh #fff,21vw 21vh #fff,37vw 40vh #fff,25vw 69vh #fff,86vw 80vh #fff,26vw 23vh #fff,88vw 25vh #fff,49vw 38vh #fff,2vw 46vh #fff,53vw 21vh #fff,18vw 33vh #fff,8vw 42vh #fff,38vw 77vh #fff,75vw 0vh #fff,76vw 86vh #fff,90vw 43vh #fff,8vw 39vh #fff,45vw 39vh #fff,61vw 89vh #fff,40vw 23vh #fff,61vw 60vh #fff,90vw 22vh #fff,7vw 32vh #fff,2vw 95vh #fff,45vw 51vh #fff,2vw 70vh #fff,100vw 53vh #fff,46vw 48vh #fff,74vw 1vh #fff,57vw 5vh #fff,90vw 23vh #fff,79vw 25vh #fff,15vw 96vh #fff,31vw 59vh #fff,44vw 65vh #fff,45vw 67vh #fff,32vw 99vh #fff,59vw 13vh #fff,75vw 95vh #fff,99vw 47vh #fff,37vw 4vh #fff,55vw 11vh #fff,26vw 43vh #fff,65vw 78vh #fff,46vw 18vh #fff,43vw 35vh #fff,89vw 69vh #fff,11vw 39vh #fff"></div><i class="shoot" style="--t:10%;--d:0s"></i><i class="shoot" style="--t:28%;--d:2.2s"></i><i class="shoot" style="--t:5%;--d:4s"></i><div class="bball"><i>🎾</i></div><i class="fl" style="--x:6%;--d:0.0s;--s:34px">🎾</i><i class="fl" style="--x:20%;--d:2.5s;--s:28px">🏐</i><i class="fl" style="--x:34%;--d:5.0s;--s:38px">⚾</i><i class="fl" style="--x:48%;--d:1.0s;--s:30px">🏀</i><i class="fl" style="--x:62%;--d:3.5s;--s:36px">⚽</i><i class="fl" style="--x:76%;--d:6.0s;--s:30px">🎾</i><i class="fl" style="--x:88%;--d:1.8s;--s:34px">🏐</i><i class="fl" style="--x:14%;--d:7.0s;--s:26px">⚾</i></div><div id="net-ui"></div><div id="net-diag"></div><div id="net-chat"><div class="nc-h"><span id="nc-on">● 1 ONLINE</span><button class="nc-tab on" data-c="L">LOBBY</button><button class="nc-tab" data-c="R">ROOM</button></div><div id="nc-log"></div><div class="nc-f"><input id="nc-in" maxlength="80" placeholder="SAY SOMETHING..." autocomplete="off" spellcheck="false"><button id="nc-send">SEND</button></div></div></div>
+<div id="net-lobby" style="display:none"><div id="net-bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="rays"></div><div class="stars" style="box-shadow:79vw 32vh #fff,94vw 45vh #fff,88vw 94vh #fff,83vw 67vh #fff,3vw 59vh #fff,99vw 31vh #fff,83vw 6vh #fff,20vw 14vh #fff,47vw 60vh #fff,31vw 48vh #fff,69vw 13vh #fff,73vw 31vh #fff,1vw 93vh #fff,27vw 52vh #fff,35vw 23vh #fff,98vw 49vh #fff,20vw 97vh #fff,9vw 17vh #fff,79vw 79vh #fff,56vw 16vh #fff,16vw 0vh #fff,0vw 26vh #fff,99vw 27vh #fff,21vw 21vh #fff,37vw 40vh #fff,25vw 69vh #fff,86vw 80vh #fff,26vw 23vh #fff,88vw 25vh #fff,49vw 38vh #fff,2vw 46vh #fff,53vw 21vh #fff,18vw 33vh #fff,8vw 42vh #fff,38vw 77vh #fff,75vw 0vh #fff,76vw 86vh #fff,90vw 43vh #fff,8vw 39vh #fff,45vw 39vh #fff,61vw 89vh #fff,40vw 23vh #fff,61vw 60vh #fff,90vw 22vh #fff,7vw 32vh #fff,2vw 95vh #fff,45vw 51vh #fff,2vw 70vh #fff,100vw 53vh #fff,46vw 48vh #fff,74vw 1vh #fff,57vw 5vh #fff,90vw 23vh #fff,79vw 25vh #fff,15vw 96vh #fff,31vw 59vh #fff,44vw 65vh #fff,45vw 67vh #fff,32vw 99vh #fff,59vw 13vh #fff,75vw 95vh #fff,99vw 47vh #fff,37vw 4vh #fff,55vw 11vh #fff,26vw 43vh #fff,65vw 78vh #fff,46vw 18vh #fff,43vw 35vh #fff,89vw 69vh #fff,11vw 39vh #fff"></div><i class="shoot" style="--t:10%;--d:0s"></i><i class="shoot" style="--t:28%;--d:2.2s"></i><i class="shoot" style="--t:5%;--d:4s"></i><div class="bball"><i>🎾</i></div><i class="fl" style="--x:6%;--d:0.0s;--s:34px">🎾</i><i class="fl" style="--x:20%;--d:2.5s;--s:28px">🏐</i><i class="fl" style="--x:34%;--d:5.0s;--s:38px">⚾</i><i class="fl" style="--x:48%;--d:1.0s;--s:30px">🏀</i><i class="fl" style="--x:62%;--d:3.5s;--s:36px">⚽</i><i class="fl" style="--x:76%;--d:6.0s;--s:30px">🎾</i><i class="fl" style="--x:88%;--d:1.8s;--s:34px">🏐</i><i class="fl" style="--x:14%;--d:7.0s;--s:26px">⚾</i></div><div id="net-ui"></div><div id="net-chat"><div class="nc-h"><span id="nc-on">● 1 ONLINE</span><button class="nc-tab on" data-c="L">LOBBY</button><button class="nc-tab" data-c="R">ROOM</button></div><div id="nc-log"></div><div class="nc-f"><input id="nc-in" maxlength="80" placeholder="SAY SOMETHING..." autocomplete="off" spellcheck="false"><button id="nc-send">SEND</button></div></div></div>
 
 <script>const FIREBASE_URL = "https://retrosportsonline-default-rtdb.firebaseio.com";
 const TEAMS = [
@@ -966,32 +966,11 @@ const g = c.createRadialGradient(bp.x - r * .3, bp.y - r * .3, 1, bp.x, bp.y, r)
 c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(1, r * .22); c.beginPath(); c.arc(bp.x - r * .9, bp.y, r * .95, -.9, .9); c.stroke(); c.beginPath(); c.arc(bp.x + r * .9, bp.y, r * .95, Math.PI - .9, Math.PI + .9); c.stroke();
 }
 /* ===== BASEBALL (RETRO SLUGGERS): pitch close-up + overhead field ===== */
-function netDiagCreate() {
-netDiagRemove();
-const d = document.createElement('div'); d.id = 'net-match-diag';
-d.style.cssText = 'position:fixed;z-index:100004;top:8px;left:8px;max-width:min(330px,78vw);padding:7px 9px;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.35);border-radius:5px;color:#dbeafe;font:9px/1.7 monospace;white-space:pre-wrap;pointer-events:none;text-shadow:none;';
-d.textContent = 'MULTIPLAYER DIAGNOSTICS\nCollecting measurements...'; document.body.appendChild(d);
-}
-function netDiagRemove() { const d = document.getElementById('net-match-diag'); if (d) d.remove(); }
-function netDiagUpdate(ts, drawMs) {
-const n = NET.match; if (!n || !n.diag) return; const d = n.diag;
-d.frames++; d.draw += drawMs || 0; d.draws++;
-if (ts - d.last >= 1000) {
-const elapsed = ts - d.last; d.fps = Math.round(d.frames * 1000 / elapsed); d.sim = Math.round(d.steps * 1000 / elapsed); d.drawMs = d.draws ? (d.draw / d.draws).toFixed(1) : '0';
-d.sentRate = (d.sent * 1000 / elapsed).toFixed(1); d.recvRate = (d.recv * 1000 / elapsed).toFixed(1);
-d.frames = d.steps = d.sent = d.recv = d.draw = d.draws = 0; d.last = ts;
-const age = d.lastRxAt ? Math.round(ts - d.lastRxAt) : null;
-const stream = n.guest ? (NET.guestStream ? ['CONNECTING','OPEN','CLOSED'][NET.guestStream.readyState] || 'UNKNOWN' : 'OFF') : 'HOST';
-const input = d.inputAge == null ? 'n/a' : Math.round(d.inputAge) + ' ms*';
-const panel = document.getElementById('net-match-diag');
-if (panel) panel.textContent = 'DIAGNOSTICS · ' + n.role.toUpperCase() + '\nFPS: ' + d.fps + '  | SIM: ' + d.sim + '/s\nDRAW TIME: ' + d.drawMs + ' ms avg\nSNAPSHOTS: ' + (n.guest ? d.recvRate + ' received/s' : d.sentRate + ' sent/s') + '\nSNAPSHOT AGE: ' + (age == null ? 'waiting' : age + ' ms') + (n.guest ? '\nAVG SNAPSHOT GAP: ' + (d.gap ? Math.round(d.gap) + ' ms' : 'n/a') + '\nSTREAM: ' + stream : '\nGUEST INPUT AGE: ' + input) + '\n*Clock-based estimate; not exact one-way latency';
-}
-}
 function matchLoop(ts) {
 if (!MM) return;
 acc += Math.min(100, ts - (lastTs || ts)); lastTs = ts;
-while (acc > 16.67 && MM) { if (MM.net && MM.net.diag) MM.net.diag.steps++; if (MM.tennis) tennisMatchStep(); else if (MM.volleyball) volleyballMatchStep(); acc -= 16.67; }
-if (MM) { const drawStart = performance.now(); if (MM.tennis) drawTennisMatch(); else if (MM.volleyball) drawVolleyballMatch(); if (MM.net) netDiagUpdate(ts, performance.now() - drawStart); matchLoopId = requestAnimationFrame(matchLoop); }
+while (acc > 16.67 && MM) { if (MM.tennis) tennisMatchStep(); else if (MM.volleyball) volleyballMatchStep(); acc -= 16.67; }
+if (MM) { if (MM.tennis) drawTennisMatch(); else if (MM.volleyball) drawVolleyballMatch(); matchLoopId = requestAnimationFrame(matchLoop); }
 }
 function finishMatch() {} function camPt(m, x, y) { return [x, y]; } function renderHubMenu() {} function renderPreMatchScreen() {} function renderSettingsMenu() {}
 function scoreFxKind(c, m, ce, p, n, col, hx, hy) {
@@ -1230,7 +1209,7 @@ function fbPlayerPath(id = NET.playerId) { return fbRoomPath() + '/players/' + e
 const netNeed = () => { if (netFirebaseReady()) { NET.avail = true; NET.lobby = true; return true; } NET.avail = false; NET.err = NEEDLINK; netRender(); return false; };
 function netPres(p) { if (!NET.code || !NET.playerId || !netFirebaseReady()) return; fbFetch(fbPlayerPath(), { method: 'PATCH', body: JSON.stringify({ ...p, lastSeen: Date.now(), nick: NET.nick, role: NET.role, active: true }) }).catch(() => {}); }
 function netLeaveRm() { if (NET.code && netFirebaseReady()) fbFetch(fbPlayerPath(), { method: 'PATCH', body: JSON.stringify({ active: false, lastSeen: Date.now() }) }).catch(() => {}); }
-function netCleanup() { netStopGuestStream(); netLeaveRm(); NET.rm = null; NET.connected = false; NET.joining = false; NET.listening = false; NET.role = null; NET.oppNick = ''; NET.err = ''; NET.note = ''; NET.code = ''; NET.lastRun = null; NET.lastRoomData = null; }
+function netCleanup() { netStopStreams(); netLeaveRm(); NET.rm = null; NET.connected = false; NET.joining = false; NET.listening = false; NET.role = null; NET.oppNick = ''; NET.err = ''; NET.note = ''; NET.code = ''; NET.lastRun = null; NET.lastRoomData = null; }
 function netFail(msg) { NET.err = msg; NET.joining = false; if (NET.role === 'guest') { netLeaveRm(); NET.rm = null; NET.connected = false; NET.screen = 'join'; } netRender(); }
 async function netCreate() {
 if (!netNeed()) return; netUnlockAudio(); const nick = NET.nick; netCleanup(); NET.nick = nick; NET.role = 'host'; NET.screen = 'host'; netRender();
@@ -1261,40 +1240,58 @@ NET.joining = false; netPollNow(); netRender();
 } catch (e) { NET.err = 'COULD NOT JOIN ROOM. CHECK THE CODE AND FIREBASE DATABASE RULES.'; NET.joining = false; netRender(); }
 }
 function netRejoin() { NET.joinVal = NET.code || NET.joinVal; NET.result = null; netJoin(); }
-/* Firebase Realtime Database streaming: receive host snapshots as soon as they change,
-   instead of downloading the whole room repeatedly on the guest device. */
-NET.guestStream = null; NET.guestStreamPeer = '';
-function netStopGuestStream() {
-if (NET.guestStream) { try { NET.guestStream.close(); } catch (e) {} }
-NET.guestStream = null; NET.guestStreamPeer = '';
+/* ---------- in-match transport ----------
+   The host publishes snapshots to rooms/CODE/snap and the guest publishes its input to rooms/CODE/inp.
+   Each side listens to the other's node with a Firebase stream (EventSource), so data arrives the instant
+   it is written instead of waiting for a poll. Both nodes are small, replaced whole, and tagged with the
+   match id so leftovers from an earlier match are ignored. */
+function netStopStreams() {
+  const n = NET.match; if (n && n.es) { try { n.es.close(); } catch (e) {} n.es = null; }
 }
+function netOpenStream(sub, cb) {
+  if (typeof EventSource === 'undefined' || !NET.code) return null;
+  const st = { v: null };
+  try {
+    const es = new EventSource(fbUrl(fbRoomPath() + sub + '.json'));
+    const h = ev => {
+      try {
+        const msg = JSON.parse(ev.data); if (!msg) return; const p = String(msg.path || '/');
+        if (p === '/' || p === '') { if (ev.type === 'patch' && st.v && typeof st.v === 'object' && msg.data && typeof msg.data === 'object') Object.assign(st.v, msg.data); else st.v = msg.data; }
+        else { const k = p.replace(/^\//, ''); if (k.indexOf('/') >= 0 || !st.v || typeof st.v !== 'object') return; if (msg.data === null) delete st.v[k]; else st.v[k] = msg.data; }
+        if (st.v && typeof st.v === 'object') cb(st.v);
+      } catch (e) { /* ignore malformed stream events */ }
+    };
+    es.addEventListener('put', h); es.addEventListener('patch', h);
+    return es;
+  } catch (e) { return null; }
+}
+/* fire-and-forget write of a whole node; if too many writes are already in flight the caller's data is dropped
+   (the next snapshot / input carries newer state), so a slow network can never build up a growing delay */
+function netPut(n, sub, obj, force) {
+  if (!NET.code || !netFirebaseReady() || (!force && n.busy >= 3)) return false;
+  n.busy++;
+  fetch(fbUrl(fbRoomPath() + sub + '.json'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj), cache: 'no-store' })
+    .catch(() => {}).then(() => { n.busy = Math.max(0, n.busy - 1); });
+  return true;
+}
+function netHostInputEv(m, d) {
+  if (!m || m.role !== 'host' || m.ended || !d || d.n !== m.id || typeof d.q !== 'number' || d.q <= m.inQ) return;
+  m.inQ = d.q; m.inMask = d.m | 0; m.lastIn = performance.now(); if (d.rdy === m.id) m.seen = true;
+}
+function netGuestStreamEv(m, d) {
+  if (!m || !m.guest || m.ended || !d) return;
+  if (d.fin && d.fin.n === m.id && d.fin.sc) m.endSc = d.fin.sc;
+  netGuestSnapshot(m, d);
+}
+/* guest: store a snapshot with the host's own clock stamp. The offset between the two clocks is tracked as the
+   smallest recent (arrival - stamp), so network jitter is measured and absorbed instead of showing up as stutter. */
 function netGuestSnapshot(m, snap) {
-if (!m || !m.guest || !snap || typeof snap.q !== 'number' || snap.q <= m.snapQ) return;
-const rxNow = performance.now(), d = m.diag; if (d) { d.recv++; if (d.lastRxAt) { const gap = rxNow - d.lastRxAt; d.gap = d.gap ? d.gap * .7 + gap * .3 : gap; } d.lastRxAt = rxNow; } m.snapQ = snap.q; m.snapPrev = m.snap; m.snap = snap; m.snapAt = rxNow;
-}
-function netGuestStream(peer) {
-if (typeof EventSource === 'undefined' || !peer || !NET.code) return;
-if (NET.guestStream && NET.guestStreamPeer === peer) return;
-netStopGuestStream();
-const url = fbUrl(fbRoomPath() + '/players/' + encodeURIComponent(peer) + '.json');
-try {
-const es = new EventSource(url); NET.guestStream = es; NET.guestStreamPeer = peer;
-const receive = ev => {
-try {
-const msg = JSON.parse(ev.data), m = NET.match;
-if (!msg || !m || !m.guest) return;
-const path = String(msg.path || '/');
-if ((path === '/' || path === '') && msg.data) {
-if (msg.data.s) netGuestSnapshot(m, msg.data.s);
-if (msg.data.fin && msg.data.fin.n === m.id) m.endSc = msg.data.fin.sc;
-} else if (path === '/s') netGuestSnapshot(m, msg.data);
-else if (path === '/fin' && msg.data && msg.data.n === m.id) m.endSc = msg.data.sc;
-} catch (e) { /* ignore malformed stream events */ }
-};
-es.addEventListener('put', receive); es.addEventListener('patch', receive);
-es.addEventListener('cancel', () => netStopGuestStream());
-es.addEventListener('auth_revoked', () => netStopGuestStream());
-} catch (e) { netStopGuestStream(); }
+  if (!m || !m.guest || !snap || snap.n !== m.id || typeof snap.q !== 'number' || typeof snap.ts !== 'number' || snap.q <= m.snapQ || !snap.P || !snap.m) return;
+  const now = performance.now(), off = now - snap.ts;
+  m.off = m.off === null ? off : Math.min(m.off + .02, off); m.jit = m.jit * .95 + (off - m.off) * .05;
+  const last = m.buf[m.buf.length - 1]; if (last) { const gap = snap.ts - last.ts; if (gap > 0 && gap < 500) m.gap = m.gap * .9 + gap * .1; }
+  m.snapQ = snap.q; m.buf.push(snap); if (m.buf.length > 14) m.buf.shift();
+  if (typeof snap.a === 'number' && m.sentAt[snap.a]) { const r = now - m.sentAt[snap.a]; if (r > 0 && r < 3000) { m.rtt = m.rtt ? m.rtt * .85 + r * .15 : r; NET.rtt = Math.round(m.rtt); } for (const k in m.sentAt) if (+k <= snap.a) delete m.sentAt[k]; }
 }
 function netPeers(ch) {
 const players = ch && ch.players ? ch.players : {}, now = Date.now();
@@ -1302,14 +1299,14 @@ const active = Object.entries(players).filter(([id,p]) => p && p.active !== fals
 const o = active.filter(([id]) => id !== NET.playerId).map(([id,presence]) => ({ peer:id, presence })), m = NET.match;
 if (NET.role === 'host') {
 const g = o.find(p => p.presence.role === 'guest');
-if (g) { NET.lastPeerSeen = now; if (!NET.connected) { NET.connected = true; netBurst(); playSound('whistle'); NET.oppNick = nClean(g.presence.nick) || 'PLAYER 2'; netRender(); } if (m && m.role === 'host') { if (g.presence.rdy === m.id) m.seen = true; m.inMask = g.presence.i | 0; if (m.diag && g.presence.it) m.diag.inputAge = Math.max(0, now - g.presence.it); } }
+if (g) { NET.lastPeerSeen = now; if (!NET.connected) { NET.connected = true; netBurst(); playSound('whistle'); NET.oppNick = nClean(g.presence.nick) || 'PLAYER 2'; netRender(); } if (m && m.role === 'host') { if (g.presence.rdy === m.id) m.seen = true; } }
 else if (NET.connected && now - NET.lastPeerSeen > 30000) netConnLost('left');
 } else {
 const h = o.find(p => p.presence.role === 'host');
-if (h) { const hp = h.presence; NET.lastPeerSeen = now; netGuestStream(h.peer); if (!NET.connected) { NET.connected = true; netBurst(); playSound('whistle'); NET.joining = false; NET.err = ''; NET.oppNick = nClean(hp.nick) || 'HOST'; netRender(); }
-if (m && m.guest) { if (hp.s) netGuestSnapshot(m, hp.s); if (hp.fin && hp.fin.n === m.id) m.endSc = hp.fin.sc; }
+if (h) { const hp = h.presence; NET.lastPeerSeen = now; if (!NET.connected) { NET.connected = true; netBurst(); playSound('whistle'); NET.joining = false; NET.err = ''; NET.oppNick = nClean(hp.nick) || 'HOST'; netRender(); }
+if (m && m.guest) { if (hp.fin && hp.fin.n === m.id) m.endSc = hp.fin.sc; }
 else if (!m && hp.run && hp.run.n !== NET.lastRun) { NET.lastRun = hp.run.n; netStartMatch('guest', hp.run.g === 'volleyball' ? 'volleyball' : 'tennis', hp.run.n); }
-} else { netStopGuestStream(); if (NET.connected && now - NET.lastPeerSeen > 30000) netConnLost('left'); }
+} else { if (NET.connected && now - NET.lastPeerSeen > 30000) netConnLost('left'); }
 }
 }
 function netLive(n, msg) { if (NET.connected) { n.dc = 0; return true; } if (!n.dc) n.dc = Date.now(); return Date.now() - n.dc < 30000; }
@@ -1321,8 +1318,8 @@ if (NET.screen === 'result') { netRender(); return; } if (NET.screen) { NET.note
 async function netPollNow() {
 if (NET.polling || !netFirebaseReady()) return; NET.polling = true;
 try {
-if (NET.code && NET.rm) { const room = await fbFetch(fbRoomPath() + '.json'); if (room) { NET.lastRoomData = room; netPeers(room); } }
-if (NET.chatActive || NET.screen) {
+if (NET.code && NET.rm) { if (NET.match) { const pl = await fbFetch(fbRoomPath() + '/players.json'); if (pl) netPeers({ players: pl }); } else { const room = await fbFetch(fbRoomPath() + '.json'); if (room) { NET.lastRoomData = room; netPeers(room); } } }
+if (!NET.match && (NET.chatActive || NET.screen)) {
 const [messages,presence] = await Promise.all([fbFetch('/lobbyChat/messages.json').catch(()=>null),fbFetch('/lobbyChat/presence.json').catch(()=>null)]);
 if (messages) {
 const entries = Object.entries(messages).sort((a,b)=>(a[1]?.ts||0)-(b[1]?.ts||0));
@@ -1345,7 +1342,7 @@ if (NET.code && NET.rm) netPres({});
 NET.avail = netFirebaseReady(); NET.lobby = NET.avail ? true : null;
 NET.lastHeartbeat = 0;
 function netSchedulePoll() {
-const delay = NET.match ? (NET.match.role === 'host' ? 120 : 1000) : 800;
+const delay = NET.match ? 1000 : 800;
 setTimeout(async () => {
 await netPollNow();
 if (Date.now() - NET.lastHeartbeat >= 2000) { NET.lastHeartbeat = Date.now(); netHeartbeat(); }
@@ -1359,29 +1356,29 @@ if (NET.role !== 'host' || !NET.connected || NET.match) return; netUnlockAudio()
 const g = NET.game === 'volleyball' ? 'volleyball' : 'tennis', id = Date.now(); netPres({ run: { n: id, g }, fin: null, s: null }); netStartMatch('host', g, id);
 }
 function netStartMatch(role, g, id) {
-const gs = GameState, m = NET.match = { role, id, guest: role === 'guest', g, dc: 0, seq: 0, cap: [], sq: [], seen: false, ended: false, lastMask: -1, inMask: 0, inSeq: -1, lastIn: Date.now(), snap: null, snapQ: -1, t0: Date.now(), tick: 0, lastSend: 0, inSendSeq: 0, endSc: null, diag: { frames: 0, steps: 0, last: performance.now(), fps: 0, sim: 0, draw: 0, draws: 0, sent: 0, recv: 0, sentRate: 0, recvRate: 0, lastRxAt: 0, gap: 0, lastGapAt: 0, inputAge: null } };
+const gs = GameState, m = NET.match = { role, id, guest: role === 'guest', g, dc: 0, seq: 0, cap: [], sq: [], seen: false, ended: false, lastMask: -1, inMask: 0, inQ: 0, lastIn: performance.now(), t0: Date.now(), tick: 0, lastSend: 0, endSc: null, busy: 0, es: null, buf: [], snapQ: -1, off: null, jit: 8, gap: 33, rtt: 0, qOut: 0, lastInAt: 0, sentAt: {}, hist: [], K: -1, me: null, lastSnd: undefined };
 const names = role === 'host' ? netNames(NET.nick, NET.oppNick) : netNames(NET.oppNick, NET.nick);
 const intro = document.getElementById('intro-screen'); if (intro && getComputedStyle(intro).display !== 'none') { try { cancelAnimationFrame(introAnimId); } catch (e) {} intro.style.display = 'none'; document.getElementById('schedule-banner').style.display = 'flex'; }
-NET.screen = null; NET.result = null; netRender(); document.body.classList.add('net-play'); netDiagCreate(); netTouchBuild(g); netWake(true); netCountdown();
+NET.screen = null; NET.result = null; netRender(); document.body.classList.add('net-play'); netTouchBuild(g); netWake(true); netCountdown();
 const sv = [gs.sport, gs.tnPlayers, gs.tnTeam, gs.vbPlayers, gs.vbTeam]; gs.sport = g;
 if (g === 'tennis') { gs.tnPlayers = 2; gs.tnTeam = 1; startTennisMatch(); } else { gs.vbPlayers = 2; gs.vbTeam = 1; startVolleyballMatch(); }
 [gs.sport, gs.tnPlayers, gs.tnTeam, gs.vbPlayers, gs.vbTeam] = sv;
 const M = MM; M.net = m; M.split = false; M.exh = true; M.names = names; M.kt = [['#2563eb', '#fcd34d'], ['#dc2626', '#f8fafc']];
 M.P[0].n = names[0]; M.P[1].n = names[1]; M.P[0].src = M.P[1].src = null; M.P.forEach(p => { p.spd = p.sht = p.skill = 74; });
 if (g === 'tennis') { M.P[0].ctl = TCTL.cpu; M.P[1].ctl = NRCTL_T; M.P[0].human = M.P[1].human = true; } else { M.P[0].k = VKEYS.cpu; M.P[1].k = NRCTL_V; }
-if (m.guest) { M.me = M.P[1]; netPres({ rdy: id, i: 0 }); } netPill();
+if (m.guest) { M.me = M.P[1]; netPres({ rdy: id, i: 0 }); m.es = netOpenStream('/snap', d => netGuestStreamEv(m, d)); netSendIn(m, 0); } else m.es = netOpenStream('/inp', d => netHostInputEv(m, d)); netPill();
 }
 const netKeysOff = () => NBITS.forEach(b => { KEYS[nrk(b)] = false; });
 function netEndMatchLocal() {
-const n = NET.match; if (n) n.ended = true; if (n && n.role === 'host') netPres({ run: null, s: null }); if (n && n.guest) netPres({ rdy: null, i: 0 }); netKeysOff(); netTouchReset(); cancelAnimationFrame(matchLoopId); MM = null; TV = TV0;
-document.getElementById('canvas-container').style.display = 'none'; document.body.classList.remove('net-play'); netDiagRemove(); netWake(false); NET.match = null;
+const n = NET.match; if (n) n.ended = true; netStopStreams(); NET.rtt = 0; if (n && n.role === 'host') netPres({ run: null, s: null }); if (n && n.guest) netPres({ rdy: null, i: 0 }); netKeysOff(); netTouchReset(); cancelAnimationFrame(matchLoopId); MM = null; TV = TV0;
+document.getElementById('canvas-container').style.display = 'none'; document.body.classList.remove('net-play'); netWake(false); NET.match = null;
 }
 function netAbort(reason) {
 if (!NET.match) return; netEndMatchLocal(); NET.result = { title: 'ONLINE MATCH', big: reason, small: '' }; NET.screen = 'result'; netRender();
 }
 function netFinish(M, s) {
 const n = M && M.net; if (!n || n.ended) return; const sc = s ? s.sc : M.sc.slice(), w = sc[0] > sc[1] ? 0 : 1, youWin = (n.role === 'host') === (w === 0), names = M.names || ['P1', 'P2'], tennis = !!M.tennis;
-if (n.role === 'host') netPres({ fin: { n: n.id, sc }, run: null, s: null });
+if (n.role === 'host') { netPres({ fin: { n: n.id, sc }, run: null, s: null }); const fm = { n: n.id, q: n.seq + 1000, ts: Math.round(performance.now()), P: [{}, {}], fin: { n: n.id, sc } }; netPut(n, '/snap', fm, true); const c0 = NET.code; setTimeout(() => { if (NET.code === c0) netPut(n, '/snap', fm, true); }, 350); }
 playSound('cheer'); netEndMatchLocal();
 NET.result = { title: 'ONLINE ' + (tennis ? 'TENNIS' : 'VOLLEYBALL'), big: youWin ? 'YOU WIN!' : 'YOU LOSE', good: youWin, small: names[w] + ' WINS ' + sc[0] + ' - ' + sc[1] }; NET.screen = 'result'; netRender();
 }
@@ -1405,38 +1402,77 @@ function netWait(t) { const w = document.getElementById('net-wait'); if (w && w.
 function netHostIn(M) {
 const n = M.net; if (!netLive(n, 'OPPONENT DISCONNECTED')) return false;
 if (!n.seen) { if (Date.now() - n.t0 > 25000) { netAbort('OPPONENT DID NOT START THE MATCH'); return false; } netWait('WAITING FOR OPPONENT...'); return false; }
-netWait(''); const mask = n.inMask | 0; NBITS.forEach((b, i) => { KEYS[nrk(b)] = !!((mask >> i) & 1); }); return true;
+netWait(''); const mask = (performance.now() - n.lastIn > 700) ? 0 : (n.inMask | 0); NBITS.forEach((b, i) => { KEYS[nrk(b)] = !!((mask >> i) & 1); }); return true;
 }
 function netHostOut(M) {
-const n = M.net; if (!NET.rm || n.ended) return; const now = Date.now(); if (now - (n.lastRestSend || 0) < 50) return; n.lastRestSend = now; n.tick++;
+const n = M.net; if (!NET.rm || n.ended) return; const now = performance.now(); if (now - (n.lastSend || 0) < 30) return; n.lastSend = now; n.tick++;
 const q = ++n.seq; n.sq.push([q, n.cap.splice(0)]); if (n.sq.length > 6) n.sq.shift();
-const s = { q, m: netPack(M), sc: M.sc.slice(), P: M.P.slice(0, 2).map(netPack), b: netPack(M.b), po: M.pops.slice(0, 4).map(netPack), fx: M.fx.slice(0, 4).map(netPack), sn: n.sq.filter(e => e[1].length) };
+const s = { n: n.id, q, ts: Math.round(now), a: n.inQ, m: netPack(M), sc: M.sc.slice(), P: M.P.slice(0, 2).map(netPack), b: netPack(M.b), po: M.pops.slice(0, 4).map(netPack), fx: M.fx.slice(0, 4).map(netPack), sn: n.sq.filter(e => e[1].length) };
 if (M.pt) s.pt = M.pt.slice(); const pr = M.P[1].pred; if (pr) s.pr = [Math.round(pr.x), Math.round(pr.y)];
 let len = JSON.stringify(s).length; if (len > 3500) { s.po = []; s.fx = []; len = JSON.stringify(s).length; } if (len > 3500) s.sn = [];
-if (n.diag) n.diag.sent++; netPres({ s });
+netPut(n, '/snap', s);
+}
+/* guest -> host: send the held buttons whenever they change, plus a short keep-alive so a lost message can never leave a button stuck */
+function netSendIn(n, mask) {
+const now = performance.now(); n.lastMask = mask; n.lastInAt = now; n.qOut++; n.sentAt[n.qOut] = now;
+const ks = Object.keys(n.sentAt); if (ks.length > 60) delete n.sentAt[ks[0]];
+netPut(n, '/inp', { n: n.id, q: n.qOut, m: mask, rdy: n.id }, true);
+}
+/* what the guest's own player would look like if the host had already seen every button press: take the host's
+   (slightly old) copy of that player and replay the guest's recent buttons on top, using the same movement rules as the host */
+function netReplayTennis(M, hp, masks) {
+const fat = Math.max(.2, 1 - Math.max(0, (M.b.rl || 0) - 45) * .014), sp = (2.9 + (hp.spd || 74) / 100) * fat * 1.15;
+const sv = M.T && M.T[M.srv | 0] && M.T[M.srv | 0][0], lock = (M.ph === 'ready' || M.ph === 'toss') && sv === M.P[1];
+let x = hp.x, y = hp.y;
+for (const mk of masks) {
+const ix = -(((mk >> 1) & 1) - (mk & 1)), iy = -(((mk >> 2) & 1) - ((mk >> 3) & 1));
+x = clamp(x + ix * sp, lock ? 20 : -40, lock ? 280 : 340); if (!lock) y = clamp(y + iy * sp * .9, 380, 765);
+}
+return { x, y };
+}
+function netReplayVolley(M, hp, masks) {
+const sp = 3.5 + (hp.spd || 74) / 100 * 1.6; let x = hp.x, z = hp.z || 0, vz = hp.vz || 0, jh = !!hp.jh;
+for (const mk of masks) {
+const ix = ((mk >> 1) & 1) - (mk & 1), up = !!((mk >> 9) & 1);
+x = clamp(x + ix * sp, 418, 764);
+if (up && !jh && z <= 0) vz = 9.8; jh = up;
+if (z > 0 || vz > 0) { z += vz; vz -= .46; if (z <= 0) { z = 0; vz = 0; } }
+}
+return { x, z, vz };
 }
 function netGuestStep(M) {
 const n = M.net; if (!netLive(n, 'HOST DISCONNECTED')) return;
-const mask = netMask(M); if (mask !== n.lastMask) { n.lastMask = mask; n.lastInputAt = Date.now(); netPres({ i: mask, it: n.lastInputAt }); }
+const now = performance.now(), mask = netMask(M);
+if (mask !== n.lastMask || now - n.lastInAt > 200) netSendIn(n, mask);
+n.hist.push(mask); if (n.hist.length > 120) n.hist.shift();
 if (n.endSc) { netFinish(M, { sc: n.endSc }); return; }
-const s = n.snap; if (!s) { netWait('CONNECTING TO HOST...'); return; } netWait('');
-const prev = n.snapPrev, alpha = prev ? Math.max(0, Math.min(1, (performance.now() - (n.snapAt || 0)) / 60)) : 1;
-const mix = (a, b) => {
-if (!prev || typeof a !== 'number' || typeof b !== 'number') return b;
-return a + (b - a) * alpha;
+if (!n.buf.length) { netWait('CONNECTING TO HOST...'); return; } netWait('');
+/* show the host's world a short, jitter-sized moment in the past so motion is smooth */
+const D = Math.max(50, Math.min(140, n.gap * 1.5 + n.jit * 2)), T = now - n.off - D, buf = n.buf;
+let a = buf[0], b = buf[0], al = 1;
+if (T > buf[0].ts) { let i = 0; while (i + 1 < buf.length && buf[i + 1].ts <= T) i++; a = buf[i]; b = buf[Math.min(i + 1, buf.length - 1)]; al = b.ts > a.ts ? Math.max(0, Math.min(1, (T - a.ts) / (b.ts - a.ts))) : 1; }
+const mix = (dst, A, B) => {
+if (!B) return;
+for (const k in B) { const v = B[k], av = A && A[k];
+if (typeof v === 'number' && typeof av === 'number') dst[k] = Math.abs(v - av) > 100 ? (al < .5 ? av : v) : av + (v - av) * al;
+else dst[k] = (A && k in A && al < .5) ? av : v; }
 };
-const apply = (dst, from, to) => {
-if (!to) return;
-for (const k in to) {
-const v = to[k], pv = from && from[k];
-dst[k] = (typeof v === 'number' && typeof pv === 'number') ? mix(pv, v) : v;
-}
-};
-apply(M, prev && prev.m, s.m); M.sc = s.sc; if (s.pt) M.pt = s.pt;
-s.P.forEach((p, i) => apply(M.P[i], prev && prev.P && prev.P[i], p));
-apply(M.b, prev && prev.b, s.b);
-if (M.tennis) { M.P[1].pred = s.pr ? { x: s.pr[0], y: s.pr[1] } : null; M.P[0].pred = null; M.trail.push([M.b.x, M.b.y, M.b.z]); if (M.trail.length > 8) M.trail.shift(); }
-M.pops = s.po || []; M.fx = s.fx || []; if (n.lastSnd === undefined) n.lastSnd = s.q; (s.sn || []).forEach(e => { if (e[0] > n.lastSnd) { e[1].forEach(t => _psOrig(t)); n.lastSnd = e[0]; } });
+const d = al < .5 ? a : b;
+mix(M, a.m, b.m); M.sc = d.sc; if (d.pt) M.pt = d.pt;
+b.P.forEach((p, i) => mix(M.P[i], a.P && a.P[i], p)); mix(M.b, a.b, b.b);
+if (M.tennis) { M.P[1].pred = d.pr ? { x: d.pr[0], y: d.pr[1] } : null; M.P[0].pred = null; M.trail.push([M.b.x, M.b.y, M.b.z]); if (M.trail.length > 8) M.trail.shift(); }
+M.pops = d.po || []; M.fx = d.fx || [];
+if (n.lastSnd === undefined) n.lastSnd = a.q; (a.sn || []).forEach(e => { if (e[0] > n.lastSnd) { e[1].forEach(t => _psOrig(t)); n.lastSnd = e[0]; } });
+/* own player: no waiting for the round trip */
+const me = M.P[1], hp = { x: me.x, y: me.y, z: me.z, vz: me.vz, jh: me.jh, spd: me.spd };
+if (!(M.fr > 0)) {
+const want = (D + (n.rtt || 80)) / 16.67; if (n.K < 0 || Math.abs(want - n.K) > 1.2) n.K = Math.max(0, Math.min(45, Math.round(want)));
+const masks = n.K ? n.hist.slice(-n.K) : [];
+const t = M.tennis ? netReplayTennis(M, hp, masks) : netReplayVolley(M, hp, masks);
+if (n.dx === undefined || Math.abs(t.x - n.dx) > 60 || (M.tennis && Math.abs(t.y - n.dy) > 60)) { n.dx = t.x; n.dy = t.y; } else { n.dx += (t.x - n.dx) * .5; if (M.tennis) n.dy += (t.y - n.dy) * .5; }
+me.x = n.dx; if (M.tennis) me.y = n.dy; else { me.z = t.z; me.vz = t.vz; }
+} else { n.dx = me.x; n.dy = me.y; }
+if (!(n.tick++ & 31)) netPill();
 }
 function netStepWrap(orig) { return function () { const M = MM, n = M && M.net; if (!n) return orig(); if (n.ended) return; if (n.guest) return netGuestStep(M); if (!netHostIn(M)) return; orig(); if (MM === M) netHostOut(M); }; }
 tennisMatchStep = netStepWrap(tennisMatchStep); volleyballMatchStep = netStepWrap(volleyballMatchStep);
@@ -1477,10 +1513,6 @@ const L = document.getElementById('net-lobby'); if (!L) return;
 L.addEventListener('pointermove', e => { L.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); L.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); });
 L.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.nl-btn'); if (!b) return; const r = b.getBoundingClientRect(), d = document.createElement('span'); d.className = 'rip'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; b.appendChild(d); setTimeout(() => d.remove(), 600); });
 })();
-const NETBUILD = "1116-0328";
-setInterval(() => { const d = document.getElementById('net-diag'); if (!d) return; const r = NET.lobby; let t = 'BUILD ' + NETBUILD + ' · ';
-if (!netFirebaseReady()) t += 'SET FIREBASE_URL IN SCRIPT'; else t += (NET.code ? 'FIREBASE ROOM ' + NET.code : 'FIREBASE REST READY') + (NET.connected ? ' · 2 PLAYERS' : ' · WAITING');
-if (NET.perr) t += ' · ERR ' + NET.perr; d.textContent = t; }, 1000);
 ['keydown','keyup'].forEach(ev => document.getElementById('net-lobby').addEventListener(ev, e => e.stopPropagation()));
 netOpen();
 </script>
